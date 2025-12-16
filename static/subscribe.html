@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>深技大GoldenMouse - 邮箱订阅</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-select@1.14.0-beta3/dist/css/bootstrap-select.min.css">
+    <style>
+        body {
+            background-color: #f5f5f5;
+            padding-top: 0; /* 移除顶部内边距 */
+        }
+        .container {
+            max-width: 800px;
+        }
+        /* 统一导航栏样式 */
+        .navbar {
+            margin-bottom: 20px;
+            background-color: #007bff;
+            padding: 0.5rem 1rem;
+        }
+        .navbar-brand, .nav-link {
+            color: white !important;
+        }
+        /* 调整内容区域的顶部边距 */
+        .content-container {
+            margin-top: 20px;
+        }
+        .card {
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px;
+        }
+        .card-header {
+            background-color: #007bff;
+            color: white;
+            font-weight: bold;
+        }
+        .form-group {
+            margin-bottom: 1rem;
+        }
+        .invalid-feedback {
+            display: none;
+        }
+        .alert {
+            margin-top: 15px;
+        }
+        .success-icon, .error-icon {
+            font-size: 24px;
+            margin-right: 10px;
+        }
+        .success-icon {
+            color: #28a745;
+        }
+        .error-icon {
+            color: #dc3545;
+        }
+        .platform-options {
+            margin-top: 15px;
+        }
+        .form-check {
+            margin-bottom: 8px;
+        }
+        .bootstrap-select {
+            width: 100% !important;
+        }
+        .dropdown-menu {
+            max-height: 300px;
+            overflow-y: auto;
+        }
+        .dropdown-item.active, .dropdown-item:active {
+            background-color: #007bff;
+        }
+        .filter-option {
+            display: flex !important;
+            align-items: center;
+        }
+    </style>
+</head>
+<body>
+    <!-- 顶部导航栏 -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">深技大GoldenMouse</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">今日通知</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/archive">历史归档</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="/subscribe">邮件订阅</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 主要内容 -->
+    <div class="container content-container">
+        <h1 class="text-center mb-4">邮箱订阅服务</h1>
+
+        <!-- 订阅卡片 -->
+        <div class="card mb-4">
+            <div class="card-header">
+                📬 订阅最新通知
+            </div>
+            <div class="card-body">
+                <p class="card-text">输入您的邮箱地址，订阅深圳技术大学公文通最新通知。我们会在有新通知时，第一时间发送到您的邮箱。</p>
+                <p class="card-text text-muted">
+                    <strong>注意：</strong> 目前仅支持深圳技术大学学生邮箱（<span style="color:#007bff">@stumail.sztu.edu.cn</span>），且邮箱前缀必须为学号（全数字），如 <code>202300123456@stumail.sztu.edu.cn</code> 进行订阅。
+                </p>
+                <p class="card-text text-info">
+                    <strong>如有问题：</strong> 请联系管理员邮箱 <a href="mailto:202300204004@stumail.sztu.edu.cn">202300204004@stumail.sztu.edu.cn</a>
+                </p>
+                
+                <form id="subscribeForm">
+                    <div class="form-group">
+                        <label for="subscribeEmail">邮箱地址</label>
+                        <input type="email" class="form-control" id="subscribeEmail" placeholder="请输入学号邮箱（全数字@stumail.sztu.edu.cn）" required>
+                        <div class="invalid-feedback" id="subscribeEmailInvalid">
+                            请输入有效的学号邮箱（全数字@stumail.sztu.edu.cn）
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>推送频率</label>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <select class="form-select" id="sendFrequency" required>
+                                    <option value="1">每1小时推送一次</option>
+                                    <option value="2">每2小时推送一次</option>
+                                    <option value="3">每3小时推送一次</option>
+                                    <option value="4">每4小时推送一次</option>
+                                    <option value="6">每6小时推送一次</option>
+                                    <option value="8">每8小时推送一次</option>
+                                    <option value="12">每12小时推送一次</option>
+                                    <option value="24" selected>每24小时推送一次</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <small class="form-text text-muted">选择您希望接收邮件的频率，系统会按此频率向您推送最新通知</small>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>订阅偏好</label>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="subscriptionType" id="allPlatforms" value="all" checked>
+                            <label class="form-check-label" for="allPlatforms">
+                                全部平台（接收所有通知）
+                            </label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="subscriptionType" id="selectPlatforms" value="selected">
+                            <label class="form-check-label" for="selectPlatforms">
+                                选择特定平台
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <!-- 平台选择 -->
+                    <div id="platformOptions" class="platform-options" style="display: none;">
+                        <label for="platformSelect" class="form-label">选择您感兴趣的平台（可多选）</label>
+                        <select id="platformSelect" class="form-select selectpicker" multiple data-live-search="true" title="请选择平台...">
+                            <!-- 平台选项将通过JS动态添加 -->
+                        </select>
+                        <div class="invalid-feedback">
+                            请至少选择一个平台
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary mt-3">保存订阅设置</button>
+                </form>
+                
+                <div id="subscribeResult"></div>
+            </div>
+        </div>
+
+        <!-- 退订卡片 -->
+        <div class="card">
+            <div class="card-header">
+                🚫 取消订阅
+            </div>
+            <div class="card-body">
+                <p class="card-text">如果您不再希望接收通知邮件，请在下方输入您的邮箱地址进行退订。</p>
+                
+                <form id="unsubscribeForm">
+                    <div class="form-group">
+                        <label for="unsubscribeEmail">邮箱地址</label>
+                        <input type="email" class="form-control" id="unsubscribeEmail" placeholder="请输入需要退订的邮箱地址" required>
+                        <div class="invalid-feedback">
+                            请输入有效的邮箱地址
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-danger">退订</button>
+                </form>
+                
+                <div id="unsubscribeResult"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap-select@1.14.0-beta3/dist/js/bootstrap-select.min.js"></script>
+    <script>
+        // 页面加载时获取平台列表
+        $(document).ready(function() {
+            console.log('页面已加载，初始化组件');
+            
+            // 初始化选择器
+            try {
+                $('.selectpicker').selectpicker({
+                    noneSelectedText: '请选择平台',
+                    liveSearch: true,
+                    size: 10,
+                    actionsBox: true,
+                    deselectAllText: '取消全选',
+                    selectAllText: '全选'
+                });
+                console.log('选择器初始化完成');
+            } catch (e) {
+                console.error('选择器初始化失败:', e);
+            }
+            
+            // 获取所有平台
+            fetch('/api/get_platforms')
+                .then(response => response.json())
+                .then(data => {
+                    console.log('获取到平台数据:', data);
+                    if (data.success && data.platforms.length > 0) {
+                        const platformSelect = document.getElementById('platformSelect');
+                        // 清空现有选项
+                        while (platformSelect.firstChild) {
+                            platformSelect.removeChild(platformSelect.firstChild);
+                        }
+                        
+                        // 添加新选项
+                        data.platforms.forEach(platform => {
+                            const option = document.createElement('option');
+                            option.value = platform[0]; // 平台ID
+                            option.textContent = platform[1]; // 平台名称
+                            platformSelect.appendChild(option);
+                            console.log('添加平台选项:', platform[1]);
+                        });
+                        
+                        // 刷新选择器
+                        try {
+                            $('.selectpicker').selectpicker('refresh');
+                            console.log('选择器刷新完成');
+                        } catch (e) {
+                            console.error('选择器刷新失败:', e);
+                        }
+                    } else {
+                        console.warn('没有获取到平台数据或数据为空');
+                    }
+                })
+                .catch(error => {
+                    console.error('获取平台列表失败:', error);
+                    // 显示错误信息
+                    document.getElementById('subscribeResult').innerHTML = `
+                        <div class="alert alert-warning mt-3" role="alert">
+                            <span class="error-icon">⚠</span> 无法加载平台列表，请刷新页面重试。
+                        </div>
+                    `;
+                });
+            
+            // 设置订阅类型单选按钮的事件监听
+            $('input[name="subscriptionType"]').change(function() {
+                console.log('订阅类型变更为:', this.value);
+                if (this.value === 'selected') {
+                    $('#platformOptions').slideDown();
+                    // 确保下拉选择器可见
+                    setTimeout(() => {
+                        try {
+                            $('.selectpicker').selectpicker('refresh');
+                            console.log('选择器显示后刷新完成');
+                        } catch (e) {
+                            console.error('选择器显示后刷新失败:', e);
+                        }
+                    }, 300);
+                } else {
+                    $('#platformOptions').slideUp();
+                }
+            });
+            
+            // 输入邮箱后尝试查询已有订阅设置
+            $('#subscribeEmail').blur(function() {
+                const email = $(this).val().trim();
+                if (isValidEmail(email)) {
+                    // 查询该邮箱的订阅设置
+                    fetch('/api/get_subscriber_platforms', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                        },
+                        body: JSON.stringify({ email: email })
+                    })
+                    .then(response => response.json())
+                    .then(data => {
+                        if (data.success) {
+                            // 设置发送频率
+                            $('#sendFrequency').val(data.subscription.send_frequency || 24);
+                            
+                            // 设置订阅类型单选按钮
+                            if (data.subscription.all_platforms) {
+                                $('#allPlatforms').prop('checked', true).trigger('change');
+                            } else {
+                                $('#selectPlatforms').prop('checked', true).trigger('change');
+                                
+                                // 设置已选平台
+                                $('.selectpicker').selectpicker('val', data.subscription.platform_ids);
+                            }
+                        }
+                    })
+                    .catch(error => console.error('查询订阅设置失败:', error));
+                }
+            });
+        });
+        
+        // 订阅表单提交
+        document.getElementById('subscribeForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const email = document.getElementById('subscribeEmail').value.trim();
+            const sendFrequency = parseInt(document.getElementById('sendFrequency').value);
+            
+            // 只做必填校验，不做格式校验，格式交由后端判断
+            if (!email) {
+                document.getElementById('subscribeEmail').classList.add('is-invalid');
+                document.getElementById('subscribeEmailInvalid').textContent = '请输入邮箱地址';
+                return;
+            }
+            document.getElementById('subscribeEmail').classList.remove('is-invalid');
+            
+            // 验证发送频率
+            if (!sendFrequency || sendFrequency < 1 || sendFrequency > 24) {
+                alert('发送频率必须在1-24小时之间');
+                return;
+            }
+            
+            // 获取订阅类型
+            const allPlatforms = document.getElementById('allPlatforms').checked;
+            let platformIds = [];
+            
+            if (!allPlatforms) {
+                // 获取选择的平台ID
+                try {
+                    platformIds = $('#platformSelect').val() || [];
+                    console.log('选中的平台IDs:', platformIds);
+                    
+                    // 确保平台ID是数字
+                    platformIds = platformIds.map(id => parseInt(id));
+                    
+                    if (!platformIds || platformIds.length === 0) {
+                        alert('请至少选择一个平台');
+                        return;
+                    }
+                } catch (e) {
+                    console.error('获取选中平台失败:', e);
+                    alert('获取选择的平台失败，请刷新页面重试');
+                    return;
+                }
+            }
+            
+            console.log('准备提交订阅请求:', {
+                email: email,
+                all_platforms: allPlatforms,
+                platform_ids: platformIds,
+                send_frequency: sendFrequency
+            });
+            
+            // 发送订阅请求
+            fetch('/api/subscribe', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({ 
+                    email: email,
+                    all_platforms: allPlatforms,
+                    platform_ids: platformIds,
+                    send_frequency: sendFrequency
+                })
+            })
+            .then(response => response.json())
+            .then(data => {
+                console.log('订阅响应:', data);
+                // 显示结果
+                const resultDiv = document.getElementById('subscribeResult');
+                if (data.success) {
+                    resultDiv.innerHTML = `
+                        <div class="alert alert-success mt-3" role="alert">
+                            <span class="success-icon">✓</span> ${data.message}
+                        </div>
+                    `;
+                } else {
+                    // 如果后端返回邮箱格式错误，前端高亮输入框
+                    if (data.message && data.message.includes('学号邮箱')) {
+                        document.getElementById('subscribeEmail').classList.add('is-invalid');
+                        document.getElementById('subscribeEmailInvalid').textContent = data.message;
+                    }
+                    resultDiv.innerHTML = `
+                        <div class="alert alert-danger mt-3" role="alert">
+                            <span class="error-icon">✗</span> ${data.message}
+                        </div>
+                    `;
+                }
+            })
+            .catch(error => {
+                console.error('订阅请求错误:', error);
+                document.getElementById('subscribeResult').innerHTML = `
+                    <div class="alert alert-danger mt-3" role="alert">
+                        <span class="error-icon">✗</span> 服务器错误，请稍后再试。
+                    </div>
+                `;
+            });
+        });
+        
+        // 退订表单提交
+        document.getElementById('unsubscribeForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const email = document.getElementById('unsubscribeEmail').value.trim();
+            if (!isValidEmail(email)) {
+                document.getElementById('unsubscribeEmail').classList.add('is-invalid');
+                return;
+            }
+            
+            document.getElementById('unsubscribeEmail').classList.remove('is-invalid');
+            
+            // 发送退订请求
+            fetch('/api/unsubscribe', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({ email: email })
+            })
+            .then(response => response.json())
+            .then(data => {
+                // 显示结果
+                const resultDiv = document.getElementById('unsubscribeResult');
+                if (data.success) {
+                    resultDiv.innerHTML = `
+                        <div class="alert alert-success mt-3" role="alert">
+                            <span class="success-icon">✓</span> ${data.message}
+                        </div>
+                    `;
+                    document.getElementById('unsubscribeEmail').value = '';
+                } else {
+                    resultDiv.innerHTML = `
+                        <div class="alert alert-danger mt-3" role="alert">
+                            <span class="error-icon">✗</span> ${data.message}
+                        </div>
+                    `;
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                document.getElementById('unsubscribeResult').innerHTML = `
+                    <div class="alert alert-danger mt-3" role="alert">
+                        <span class="error-icon">✗</span> 服务器错误，请稍后再试。
+                    </div>
+                `;
+            });
+        });
+        
+        // 邮箱验证函数（不再使用，仅保留必填校验）
+        function isValidEmail(email) {
+            return !!email;
+        }
+    </script>
+</body>
+</html>
